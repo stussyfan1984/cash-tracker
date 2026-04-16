@@ -27,13 +27,11 @@ const formatTime = (iso) => {
 
 const syncToSheet = async (record, account) => {
   try {
-    const formData = new URLSearchParams();
-    formData.append("data", JSON.stringify({ ...record, account }));
-    await fetch(SCRIPT_URL, {
-      method: "POST",
-      mode: "no-cors",
-      body: formData,
+    const params = new URLSearchParams({
+      action: "write",
+      data: JSON.stringify({ ...record, account }),
     });
+    await fetch(`${SCRIPT_URL}?${params.toString()}`, { mode: "no-cors" });
     return true;
   } catch (_) {
     return false;
